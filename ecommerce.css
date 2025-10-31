@@ -1,0 +1,47 @@
+/* Custom styles */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6; /* Tailwind gray-100 */
+}
+
+/* Simple transition for view switching */
+.view-section {
+    display: block;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s;
+}
+
+.view-section.hidden {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    display: none;
+}
+
+/* Custom message box for feedback (replaces alert()) */
+#message-box {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    font-weight: 500;
+    z-index: 50;
+    transition: top 0.4s ease-out;
+}
+
+#message-box.show {
+    top: 20px;
+}
+
+.message-success {
+    background-color: #10B981; /* Tailwind green-500 */
+    color: white;
+}
+
+.message-error {
+    background-color: #EF4444; /* Tailwind red-500 */
+    color: white;
+}

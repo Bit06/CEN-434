@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Gadget Store</title>
+    <!-- Load Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font 'Inter' -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link to your new external stylesheet -->
+    <link rel="stylesheet" href="ecommerce.css">
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Store Title -->
+            <a href="#" class="text-2xl font-bold text-indigo-600" id="store-title">
+                Lonz<span class="text-gray-800">Gadgets</span>
+            </a>
+            
+            <!-- Cart Icon & Count -->
+            <button id="cart-icon" class="relative rounded-full p-2 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" aria-label="Open cart">
+                <!-- Cart SVG Icon -->
+                <svg class="h-6 w-6 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <!-- Cart Count Badge -->
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Products View -->
+        <section id="products-view" class="view-section">
+            <h1 class="text-3xl font-bold text-gray-900 mb-6">Our Products</h1>
+            <!-- Products Grid -->
+            <div id="products-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Product cards will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Cart View -->
+        <section id="cart-view" class="view-section hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-3xl font-bold text-gray-900">Your Cart</h1>
+                <button id="view-products-btn" class="text-indigo-600 hover:text-indigo-800 font-medium">
+                    &larr; Back to Shop
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <!-- Cart Items Container -->
+                <div id="cart-items-container">
+                    <!-- Cart items will be dynamically inserted here -->
+                </div>
+
+                <!-- Empty Cart Message -->
+                <div id="empty-cart-message" class="text-center p-8 hidden">
+                    <svg class="h-16 w-16 text-gray-400 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <h2 class="mt-4 text-xl font-medium text-gray-700">Your cart is empty</h2>
+                    <p class="mt-1 text-gray-500">Looks like you haven't added anything yet.</p>
+                </div>
+
+                <!-- Cart Total and Checkout -->
+                <div id="cart-footer" class="bg-gray-50 p-6 border-t border-gray-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg font-medium text-gray-600">Subtotal:</span>
+                        <span id="cart-total" class="text-2xl font-bold text-gray-900">₦0.00</span>
+                    </div>
+                    <button id="checkout-btn" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 mt-12">
+        <div class="container mx-auto px-6 py-4 text-center">
+            &copy; 2025 RetroGadgets. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Message Box (for alerts) -->
+    <div id="message-box"></div>
+
+    <!-- Link to your new external JavaScript file -->
+    <script src="ecommerce,js" defer></script>
+</body>
+</html>

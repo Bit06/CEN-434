@@ -1,0 +1,229 @@
+document.addEventListener('DOMContentLoaded', () => {
+
+    const products = [
+        { id: 'prod1', name: 'PixelPro Retro Camera', price: 79.99, image: 'https://placehold.co/600x400/94a3b8/ffffff?text=PixelPro+Camera' },
+        { id: 'prod2', name: 'Chrono-AMP Bluetooth Speaker', price: 129.50, image: 'https://placehold.co/600x400/818cf8/ffffff?text=Chrono-AMP' },
+        { id: 'prod3', name: 'DataDisk Floppy Coasters (6-pack)', price: 19.99, image: 'https://placehold.co/600x400/a78bfa/ffffff?text=DataDisk+Coasters' },
+        { id: 'prod4', name: 'Nixie Tube Clock', price: 199.00, image: 'https://placehold.co/600x400/f87171/ffffff?text=Nixie+Clock' },
+        { id: 'prod5', name: 'SynthWave Mechanical Keyboard', price: 145.00, image: 'https://placehold.co/600x400/fbbf24/ffffff?text=SynthWave+KB' },
+        { id: 'prod6', name: '8-Bit Hero Art Print', price: 24.99, image: 'https://placehold.co/600x400/34d399/ffffff?text=8-Bit+Hero' }
+    ];
+
+    let cart = [];
+
+    const productsList = document.getElementById('products-list');
+    const productsView = document.getElementById('products-view');
+    const cartView = document.getElementById('cart-view');
+    const cartIcon = document.getElementById('cart-icon');
+    const cartCount = document.getElementById('cart-count');
+    const viewProductsBtn = document.getElementById('view-products-btn');
+    const cartItemsContainer = document.getElementById('cart-items-container');
+    const cartTotal = document.getElementById('cart-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const storeTitle = document.getElementById('store-title');
+    const emptyCartMessage = document.getElementById('empty-cart-message');
+    const cartFooter = document.getElementById('cart-footer');
+    const messageBox = document.getElementById('message-box');
+
+    function renderProducts() {
+        productsList.innerHTML = '';
+        products.forEach(product => {
+            const productCard = `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-800">${product.name}</h3>
+                        <p class="text-lg font-bold text-indigo-600 mt-1">₦${product.price.toFixed(2)}</p>
+                        
+                        <div class="flex items-center justify-between mt-4">
+                            <label for="qty-${product.id}" class="text-sm font-medium text-gray-900">Quantity:</label>
+                            <input 
+                                type="number" 
+                                id="qty-${product.id}" 
+                                class="product-quantity-input w-20 rounded-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm text-center" 
+                                min="1" 
+                                value="1"
+                            >
+                        </div>
+
+                        <button 
+                            class="add-to-cart-btn w-full mt-4 bg-indigo-600 text-white font-medium py-2 px-4 rounded-lg shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300"
+                            data-id="${product.id}"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+            productsList.innerHTML += productCard;
+        });
+    }
+
+    function renderCart() {
+        cartItemsContainer.innerHTML = '';
+
+        if (cart.length === 0) {
+            emptyCartMessage.style.display = 'block';
+            cartFooter.style.display = 'none';
+        } else {
+            emptyCartMessage.style.display = 'none';
+            cartFooter.style.display = 'block';
+
+            cart.forEach(item => {
+                const cartItem = `
+                    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                        <div class="flex items-center">
+                            <img src="${item.image}" alt="${item.name}" class="h-16 w-16 object-cover rounded-md mr-4">
+                            <div>
+                                <h4 class="font-medium text-gray-800">${item.name}</h4>
+                                <p class="text-sm text-gray-500">₦${item.price.toFixed(2)}</small>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button class="decrease-qty-btn p-1 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300" data-id="${item.id}" aria-label="Decrease quantity">
+                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" /></svg>
+                            </button>
+                            <span class="font-medium w-6 text-center">${item.quantity}</span>
+                            <button class="increase-qty-btn p-1 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300" data-id="${item.id}" aria-label="Increase quantity">
+                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                            </button>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-gray-900">₦${(item.price * item.quantity).toFixed(2)}</p>
+                            <button class="remove-from-cart-btn text-xs text-red-500 hover:text-red-700 font-medium" data-id="${item.id}">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.innerHTML += cartItem;
+            });
+        }
+        
+        updateCartTotal();
+        updateCartCount();
+    }
+
+    function addToCart(productId, quantity) {
+        const product = products.find(p => p.id === productId);
+        const existingCartItem = cart.find(item => item.id === productId);
+
+        if (existingCartItem) {
+            existingCartItem.quantity += quantity;
+        } else {
+            cart.push({ ...product, quantity: quantity });
+        }
+
+        renderCart();
+        showMessage(`${quantity} x ${product.name} added to cart!`, 'success');
+    }
+
+    function increaseQuantity(productId) {
+        const cartItem = cart.find(item => item.id === productId);
+        if (cartItem) {
+            cartItem.quantity++;
+        }
+        renderCart();
+    }
+
+    function decreaseQuantity(productId) {
+        const cartItem = cart.find(item => item.id === productId);
+
+        if (cartItem) {
+            if (cartItem.quantity > 1) {
+                cartItem.quantity--;
+            } else {
+                removeFromCart(productId);
+            }
+        }
+        renderCart();
+    }
+
+    function removeFromCart(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        renderCart();
+        showMessage(`Item removed from cart.`, 'error');
+    }
+
+    function updateCartTotal() {
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        cartTotal.textContent = `₦${total.toFixed(2)}`;
+    }
+
+    function updateCartCount() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+    }
+
+    function toggleCartView() {
+        productsView.classList.toggle('hidden');
+        cartView.classList.toggle('hidden');
+    }
+
+    function showMessage(message, type = 'success') {
+        messageBox.textContent = message;
+        messageBox.className = type === 'success' ? 'message-success' : 'message-error';
+        messageBox.classList.add('show');
+
+        setTimeout(() => {
+            messageBox.classList.remove('show');
+        }, 3000);
+    }
+
+    function handleCheckout() {
+        if (cart.length === 0) {
+            showMessage("Your cart is empty!", 'error');
+            return;
+        }
+        
+        showMessage("Thank you for your purchase!", 'success');
+        
+        cart = [];
+        renderCart();
+    }
+
+    renderProducts();
+
+    productsList.addEventListener('click', (e) => {
+        const const_addToCartBtn = e.target.closest('.add-to-cart-btn');
+        if (const_addToCartBtn) {
+            const productId = const_addToCartBtn.dataset.id;
+            
+            const quantityInput = const_addToCartBtn.closest('.p-4').querySelector('.product-quantity-input');
+            let quantity = parseInt(quantityInput.value, 10);
+
+            if (isNaN(quantity) || quantity < 1) {
+                quantity = 1;
+                quantityInput.value = '1';
+            }
+
+            addToCart(productId, quantity);
+        }
+    });
+
+    cartView.addEventListener('click', (e) => {
+        const target = e.target.closest('button');
+        if (!target) return;
+
+        const productId = target.dataset.id;
+
+        if (target.classList.contains('increase-qty-btn')) {
+            increaseQuantity(productId);
+        } else if (target.classList.contains('decrease-qty-btn')) {
+            decreaseQuantity(productId);
+        } else if (target.classList.contains('remove-from-cart-btn')) {
+            removeFromCart(productId);
+        }
+    });
+
+    cartIcon.addEventListener('click', toggleCartView);
+    viewProductsBtn.addEventListener('click', toggleCartView);
+    storeTitle.addEventListener('click', (e) => {
+        e.preventDefault();
+        productsView.classList.remove('hidden');
+        cartView.classList.add('hidden');
+    });
+
+    checkoutBtn.addEventListener('click', handleCheckout);
+
+});
